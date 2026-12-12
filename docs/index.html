@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ed">
+  <meta name="description" content="Pill Reminder is an upcoming iPhone app for medication reminders, dose history, refill tracking, and family care.">
+  <title>Pill Reminder — Medication reminders for iPhone</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap" id="top">
+    <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span>Pill Reminder</a>
+    <nav aria-label="Main navigation">
+      <a href="#routine">Your routine</a>
+      <a href="#family">Family care</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="status"><span aria-hidden="true"></span> Coming to iPhone</p>
+        <h1 id="hero-title">One dose<br><em>at a time.</em></h1>
+        <p class="hero-description">Get reminded when a dose is due, check what you’ve taken, and keep track of the people you care for.</p>
+        <a class="button" href="#dose-demo">
+          <span data-demo-link>See a dose reminder</span>
+          <span aria-hidden="true">↘</span>
+        </a>
+      </div>
+      <section class="demo" id="dose-demo" aria-labelledby="demo-title" tabindex="-1">
+        <div class="demo-card">
+          <div class="demo-header">
+            <div>
+              <p class="demo-label">Example routine</p>
+              <h2 id="demo-title">Today</h2>
+            </div>
+            <p class="demo-progress" aria-hidden="true"><span data-progress>1 of 2</span><span>doses taken</span></p>
+          </div>
+          <div class="dose">
+            <span class="dose-icon pill" aria-hidden="true"></span>
+            <div><h3>Morning dose</h3><p>8:00 AM</p></div>
+            <span class="dose-state taken">Taken</span>
+          </div>
+          <div class="dose">
+            <span class="dose-icon tablet" aria-hidden="true"></span>
+            <div><h3>Evening dose</h3><p>8:00 PM</p></div>
+            <span class="dose-state due" data-dose-state>Due now</span>
+          </div>
+          <div class="demo-action" data-demo-action hidden>
+            <button type="button" class="button" data-dose-button>Mark evening dose as taken</button>
+          </div>
+          <p class="sr-only" role="status" data-announcement></p>
+        </div>
+      </section>
+    </section>
+
+    <section id="routine" class="section section-split" aria-labelledby="routine-title">
+      <div>
+        <p class="eyebrow">Your routine</p>
+        <h2 id="routine-title">Did I take it already?</h2>
+        <p class="section-intro">See what’s due and what you’ve logged in one place. Start tracking your own medicines without an account.</p>
+      </div>
+      <div class="feature-list">
+        <div class="feature-row">
+          <h3>Reminders that fit your day</h3>
+          <p>Set dose times for each medicine. When a reminder arrives, mark the dose taken, snooze it, or log a skip.</p>
+        </div>
+        <div class="feature-row">
+          <h3>A history you can check</h3>
+          <p>Look back at your dose history. Add a dose you took earlier or correct a log when you need to.</p>
+        </div>
+        <div class="feature-row">
+          <h3>A heads-up before you run out</h3>
+          <p>Track how much medicine you have left and see when it’s time to refill.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="family" class="section section-split family" aria-labelledby="family-title">
+      <div>
+        <p class="eyebrow">Family care</p>
+        <h2 id="family-title">Care from wherever you are.</h2>
+        <p class="section-intro">With an account, share dose progress with someone you trust or manage a routine for someone who needs your help.</p>
+      </div>
+      <figure class="family-example">
+        <div class="family-card">
+          <span class="family-icon" aria-hidden="true">♡</span>
+          <div>
+            <p class="demo-label">Example caregiver alert</p>
+            <h3>Time to check in</h3>
+            <p>Mom’s evening dose hasn’t been logged.</p>
+          </div>
+        </div>
+        <figcaption>Caregiver alerts help you decide when to reach out.</figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span>Pill Reminder</a>
+    <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
