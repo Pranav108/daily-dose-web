@@ -107,11 +107,52 @@ reset.addEventListener("click", () => {
 });
 
 const scenes = document.querySelectorAll(".scene");
-document.querySelectorAll(".feature-list details").forEach((feature, index) => {
+const features = [...document.querySelectorAll(".feature-list details")];
+features.forEach((feature, index) => {
   feature.addEventListener("toggle", () => {
-    if (!feature.open) return;
-    scenes.forEach((scene, i) => { scene.hidden = index !== i; });
+    const active = feature.open ? index : Math.max(0, features.findIndex(item => item.open));
+    scenes.forEach((scene, i) => { scene.hidden = active !== i; });
   });
+});
+
+const callPreview = document.querySelector("#call-preview");
+const callButton = document.querySelector("[data-call]");
+if (callPreview.showModal) {
+  callButton.hidden = false;
+  callButton.addEventListener("click", () => callPreview.showModal());
+}
+
+// The personal widget is a separate sample from Mum’s Today screen.
+const widget = document.querySelector(".dose-widget");
+const widgetActions = widget.querySelector(".widget-actions");
+const widgetResult = widget.querySelector(".widget-result");
+const widgetUndo = widgetResult.querySelector("button");
+const widgetTitle = widget.querySelector(".widget-heading span");
+const widgetIcon = widget.querySelector(".widget-heading use");
+const widgetTime = widget.querySelector("time");
+const dueTime = widgetTime.textContent;
+let lastWidgetAction;
+
+widgetActions.querySelectorAll("button").forEach(button => {
+  button.addEventListener("click", () => {
+    lastWidgetAction = button;
+    const snoozed = button.value === "Snoozed";
+    widgetTitle.textContent = snoozed ? "Up next" : "Logged";
+    widgetIcon.setAttribute("href", button.querySelector("use").getAttribute("href"));
+    widgetTime.textContent = snoozed ? "8:10 PM" : dueTime;
+    widgetResult.querySelector("output").textContent = snoozed ? "Snoozed for 10 minutes" : `${button.value} at ${dueTime}`;
+    widgetActions.hidden = true;
+    widgetResult.hidden = false;
+    widgetUndo.focus({ preventScroll: true });
+  });
+});
+widgetUndo.addEventListener("click", () => {
+  widgetTitle.textContent = "Due now";
+  widgetIcon.setAttribute("href", "#sun");
+  widgetTime.textContent = dueTime;
+  widgetResult.hidden = true;
+  widgetActions.hidden = false;
+  lastWidgetAction.focus({ preventScroll: true });
 });
 
 function setupSwitch(group, onChange) {
